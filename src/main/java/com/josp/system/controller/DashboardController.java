@@ -16,7 +16,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -226,13 +225,14 @@ public class DashboardController {
 
     private String formatOperTime(LocalDateTime operTime) {
         if (operTime == null) return "";
-        LocalDateTime now = LocalDateTime.now();
-        long minutes = ChronoUnit.MINUTES.between(operTime, now);
+        java.time.Instant opInstant = operTime.atZone(ZoneId.systemDefault()).toInstant();
+        java.time.Duration elapsed = java.time.Duration.between(opInstant, java.time.Instant.now());
+        long minutes = elapsed.toMinutes();
         if (minutes < 1) return "刚刚";
         if (minutes < 60) return minutes + "分钟前";
-        long hours = ChronoUnit.HOURS.between(operTime, now);
+        long hours = elapsed.toHours();
         if (hours < 24) return hours + "小时前";
-        long days = ChronoUnit.DAYS.between(operTime, now);
+        long days = elapsed.toDays();
         if (days < 7) return days + "天前";
         return operTime.format(DateTimeFormatter.ofPattern("MM/dd HH:mm"));
     }

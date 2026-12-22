@@ -1,63 +1,15 @@
 package com.josp.system.dto;
 
+import com.josp.system.entity.OnlineUser;
 import lombok.Data;
-
-import java.io.Serializable;
-import java.time.LocalDateTime;
+import lombok.EqualsAndHashCode;
 
 /**
  * 在线用户DTO
+ *
+ * <p>继承 OnlineUser 复用字段与访问器，消除重复字段声明。</p>
  */
 @Data
-public class OnlineUserDTO implements Serializable {
-
-    /**
-     * 用户ID
-     */
-    private Long userId;
-
-    /**
-     * 用户名
-     */
-    private String username;
-
-    /**
-     * 昵称
-     */
-    private String nickname;
-
-    /**
-     * IP地址
-     */
-    private String ip;
-
-    /**
-     * 登录地点
-     */
-    private String address;
-
-    /**
-     * 浏览器
-     */
-    private String browser;
-
-    /**
-     * 操作系统
-     */
-    private String os;
-
-    /**
-     * Token唯一标识
-     */
-    private String token;
-
-    /**
-     * 登录时间
-     */
-    private LocalDateTime loginTime;
-
-    /**
-     * 过期时间
-     */
-    private LocalDateTime expireTime;
+@EqualsAndHashCode(callSuper = true)
+public class OnlineUserDTO extends OnlineUser {
 }

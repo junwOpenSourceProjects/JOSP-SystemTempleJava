@@ -103,7 +103,7 @@ public class OnlineUserServiceImpl implements OnlineUserService {
         String key = ONLINE_USER_KEY_PREFIX + token;
         OnlineUser onlineUser = (OnlineUser) redisTemplate.opsForValue().get(key);
         if (onlineUser != null && onlineUser.getExpireTime() != null) {
-            long ttl = Duration.between(LocalDateTime.now(), onlineUser.getExpireTime()).toSeconds();
+            long ttl = Duration.between(java.time.Instant.now(), onlineUser.getExpireTime().atZone(java.time.ZoneId.systemDefault()).toInstant()).toSeconds();
             if (ttl > 0) {
                 redisTemplate.expire(key, ttl, TimeUnit.SECONDS);
                 return true;
@@ -122,7 +122,7 @@ public class OnlineUserServiceImpl implements OnlineUserService {
     public void saveOnlineUser(OnlineUser onlineUser) {
         String key = ONLINE_USER_KEY_PREFIX + onlineUser.getToken();
         if (onlineUser.getExpireTime() != null) {
-            long ttl = Duration.between(LocalDateTime.now(), onlineUser.getExpireTime()).toSeconds();
+            long ttl = Duration.between(java.time.Instant.now(), onlineUser.getExpireTime().atZone(java.time.ZoneId.systemDefault()).toInstant()).toSeconds();
             if (ttl > 0) {
                 redisTemplate.opsForValue().set(key, onlineUser, ttl, TimeUnit.SECONDS);
                 redisTemplate.opsForSet().add(ONLINE_USER_SET_KEY, onlineUser.getToken());

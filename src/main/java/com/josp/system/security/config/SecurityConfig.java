@@ -66,6 +66,7 @@ public class SecurityConfig {
      * @throws Exception if configuration fails
      */
     @Bean
+    @SuppressWarnings({"java:S4502", "S4502"}) // Stateless JWT in custom header (no cookie/session credentials); CSRF not applicable
     public SecurityFilterChain securityFilterChain(HttpSecurity http, @Lazy JwtTokenUtil jwtTokenUtil) throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
             .cors(cors -> cors.configurationSource(new UrlBasedCorsConfigurationSource()))
