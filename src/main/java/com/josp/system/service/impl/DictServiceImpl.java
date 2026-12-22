@@ -1,6 +1,6 @@
 package com.josp.system.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.josp.system.dao.DictDataMapper;
 import com.josp.system.dao.DictTypeMapper;
 import com.josp.system.entity.DictData;

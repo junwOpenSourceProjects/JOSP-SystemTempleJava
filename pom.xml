@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.4.13</version>
+		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.josp</groupId>
@@ -15,13 +15,33 @@
 	<description>JOSP System Template Backend</description>
 	<properties>
 		<java.version>25</java.version>
-        <mysql.version>9.2.0</mysql.version>
-		<mybatis-plus.version>3.5.16</mybatis-plus.version>
-		<hutool.version>5.8.44</hutool.version>
-		<fastjson2.version>2.0.61</fastjson2.version>
-		<knife4j.version>4.5.0</knife4j.version>
-		<jjwt.version>0.12.6</jjwt.version>
-	</properties>
+		<mybatis-plus.version>3.5.19</mybatis-plus.version>
+		<hutool.version>5.8.48</hutool.version>
+		<fastjson2.version>2.0.67</fastjson2.version>
+		<knife4j.version>5.0.0</knife4j.version>
+		<jjwt.version>0.13.0</jjwt.version>
+	
+		<maven.compiler.source>25</maven.compiler.source>
+		<maven.compiler.target>25</maven.compiler.target>
+		<lombok.version>1.18.48</lombok.version>
+		<jackson-2-bom.version>2.23.1</jackson-2-bom.version>
+		<jackson-bom.version>3.3.1</jackson-bom.version>
+		<netty.version>4.2.22.Final</netty.version>
+		<selenium.version>4.55.0</selenium.version></properties>
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.mybatis</groupId>
+				<artifactId>mybatis-spring</artifactId>
+				<version>4.1.0</version>
+			</dependency>
+					<dependency>
+				<groupId>commons-io</groupId>
+				<artifactId>commons-io</artifactId>
+				<version>2.21.0</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 	<dependencies>
 		<!-- Spring Boot Starters -->
 		<dependency>
@@ -30,7 +50,7 @@
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-aop</artifactId>
+			<artifactId>spring-boot-starter-aspectj</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -63,37 +83,37 @@
 		</dependency>
 		<dependency>
 			<groupId>com.baomidou</groupId>
-			<artifactId>mybatis-plus-spring-boot3-starter</artifactId>
-			<version>${mybatis-plus.version}</version>
+			<artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+			<version>3.5.19</version>
 		</dependency>
 		<dependency>
 			<groupId>com.baomidou</groupId>
 			<artifactId>mybatis-plus-jsqlparser</artifactId>
-			<version>${mybatis-plus.version}</version>
+			<version>3.5.19</version>
 		</dependency>
 
 		<dependency>
 			<groupId>com.baomidou</groupId>
-			<artifactId>dynamic-datasource-spring-boot3-starter</artifactId>
-			<version>4.5.0</version>
+			<artifactId>dynamic-datasource-spring-boot4-starter</artifactId>
+			<version>4.6.0</version>
 		</dependency>
 
 		<!-- Security & Token -->
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-api</artifactId>
-			<version>${jjwt.version}</version>
+			<version>0.13.0</version>
 		</dependency>
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-impl</artifactId>
-			<version>${jjwt.version}</version>
+			<version>0.13.0</version>
 			<scope>runtime</scope>
 		</dependency>
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-jackson</artifactId>
-			<version>${jjwt.version}</version>
+			<version>0.13.0</version>
 			<scope>runtime</scope>
 		</dependency>
 
@@ -101,7 +121,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.44</version>
+			<version>${lombok.version}</version>
 			<optional>true</optional>
 		</dependency>
 
@@ -117,31 +137,31 @@
 		<dependency>
 			<groupId>cn.hutool</groupId>
 			<artifactId>hutool-all</artifactId>
-			<version>${hutool.version}</version>
+			<version>5.8.48</version>
 		</dependency>
 		<dependency>
 			<groupId>com.alibaba.fastjson2</groupId>
 			<artifactId>fastjson2</artifactId>
-			<version>${fastjson2.version}</version>
+			<version>2.0.67</version>
 		</dependency>
 
 		<!-- API Documentation -->
 		<dependency>
 			<groupId>com.github.xiaoymin</groupId>
-			<artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
-			<version>${knife4j.version}</version>
+			<artifactId>knife4j-openapi3-boot4-spring-boot-starter</artifactId>
+			<version>5.0.0</version>
 		</dependency>
 
 		<!-- Apache POI for Excel import/export -->
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi</artifactId>
-			<version>5.2.5</version>
+			<version>5.5.1</version>
 		</dependency>
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi-ooxml</artifactId>
-			<version>5.4.0</version>
+			<version>5.5.1</version>
 		</dependency>
 
 		<!-- Test -->
@@ -159,6 +179,17 @@
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
 			<scope>test</scope>
+		</dependency>
+	
+		<dependency>
+			<groupId>com.baomidou</groupId>
+			<artifactId>mybatis-plus-spring</artifactId>
+			<version>3.5.19</version>
+		</dependency>
+	
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-jackson2</artifactId>
 		</dependency>
 	</dependencies>
 
@@ -180,6 +211,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
+			<version>3.16.0</version>
 				<configuration>
 					<source>${java.version}</source>
 					<target>${java.version}</target>
@@ -187,7 +219,7 @@
 						<path>
 							<groupId>org.projectlombok</groupId>
 							<artifactId>lombok</artifactId>
-							<version>1.18.44</version>
+							<version>${lombok.version}</version>
 						</path>
 					</annotationProcessorPaths>
 				</configuration>
@@ -208,6 +240,26 @@
 						<endWithNewline/>
 					</java>
 				</configuration>
+			</plugin>
+					<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-enforcer-plugin</artifactId>
+				<version>3.7.0</version>
+				<executions>
+					<execution>
+						<id>check-dependency-convergence</id>
+						<phase>validate</phase>
+						<goals>
+							<goal>enforce</goal>
+						</goals>
+						<configuration>
+							<rules>
+								<dependencyConvergence />
+								<requireUpperBoundDeps />
+							</rules>
+						</configuration>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>

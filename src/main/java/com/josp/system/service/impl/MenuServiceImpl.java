@@ -1,7 +1,7 @@
 package com.josp.system.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.josp.system.common.api.Meta;
 import com.josp.system.common.api.RouteVO;
 import com.josp.system.dao.MenuMapper;

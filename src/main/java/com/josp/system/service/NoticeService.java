@@ -1,6 +1,6 @@
 package com.josp.system.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.josp.system.common.api.PageResult;
 import com.josp.system.entity.Notice;
 
