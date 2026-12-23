@@ -2,7 +2,7 @@
 
 ## 项目简介
 
-JOSP-SystemTempleJava 是企业级后台管理系统**后端服务**，基于 Spring Boot 3.4 + MyBatis-Plus + JWT + Redis 构建，提供用户管理、角色权限管理、部门管理、菜单管理、字典管理、系统配置、登录/操作日志、在线用户、系统监控及仪表盘统计等核心能力。项目采用 RBAC 权限模型，通过 Spring Security + JWT 实现无状态认证，MyBatis-Plus 作为 ORM 框架，Redis 承担缓存与会话存储，主键统一使用 Snowflake 雪花 ID，定位为前后端分离架构中的后端 API 服务。
+JOSP-SystemTempleJava 是企业级后台管理系统**后端服务**，基于 Spring Boot 4.2.1 + MyBatis-Plus + JWT + Redis 构建，提供用户管理、角色权限管理、部门管理、菜单管理、字典管理、系统配置、登录/操作日志、在线用户、系统监控及仪表盘统计等核心能力。项目采用 RBAC 权限模型，通过 Spring Security + JWT 实现无状态认证，MyBatis-Plus 作为 ORM 框架，Redis 承担缓存与会话存储，主键统一使用 Snowflake 雪花 ID，定位为前后端分离架构中的后端 API 服务。
 
 ## 系统架构图
 
