@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * 在线用户控制器
@@ -18,6 +19,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/online-users")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class OnlineUserController {
 
     private final OnlineUserService onlineUserService;

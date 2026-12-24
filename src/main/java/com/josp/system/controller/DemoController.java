@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * 示例表格接口
@@ -23,6 +24,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/demo")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class DemoController {
 
     private final DemoMapper demoMapper;

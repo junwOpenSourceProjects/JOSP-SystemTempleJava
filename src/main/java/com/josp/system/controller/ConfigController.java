@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * 系统配置控制器
@@ -24,6 +25,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/config")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class ConfigController {
 
     private final ConfigService configService;

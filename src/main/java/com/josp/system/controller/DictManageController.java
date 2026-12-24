@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * 字典管理控制器
@@ -21,6 +22,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/dictManage")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class DictManageController {
 
     private final DictManageService dictManageService;

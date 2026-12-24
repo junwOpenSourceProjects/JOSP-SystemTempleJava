@@ -29,6 +29,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * Authentication Controller handling login, logout, captcha and user info operations.
@@ -135,6 +136,7 @@ public class LoginController {
      *
      * @return Result containing user info including roles and permissions
      */
+    @PreAuthorize("isAuthenticated()")
     @Operation(summary = "Get current user info")
     @GetMapping("/me")
     public Result<UserInfo> getCurrentUser() {
@@ -174,6 +176,7 @@ public class LoginController {
      *
      * @return Result indicating successful logout
      */
+    @PreAuthorize("isAuthenticated()")
     @Operation(summary = "User logout")
     @PostMapping("/logout")
     public Result<String> logout() {

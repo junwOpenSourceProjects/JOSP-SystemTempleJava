@@ -11,6 +11,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * 通知公告控制器
@@ -19,6 +20,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/notices")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class NoticeController {
 
     private final NoticeService noticeService;

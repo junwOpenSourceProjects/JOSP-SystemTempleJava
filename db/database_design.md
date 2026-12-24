@@ -560,7 +560,7 @@
 - 排序规则使用 utf8mb4_unicode_ci
 
 ### 7.4 建表语句特性
-- 所有表都有 `DROP TABLE IF EXISTS` 语句，确保脚本可重复执行
+- 建表脚本由 Flyway 管理（`src/main/resources/db/migration/V1__init_schema.sql`），首次启动自动执行
 - 所有表都使用 InnoDB 引擎
 - 主键使用 BIGINT(19) 雪花ID
 
@@ -568,4 +568,4 @@
 
 ## 八、参考文件
 
-- 数据库建表脚本: `/db/schema.sql`
+- Flyway 初始化迁移脚本: `src/main/resources/db/migration/V1__init_schema.sql`

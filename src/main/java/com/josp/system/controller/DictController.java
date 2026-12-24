@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * Dictionary Controller providing read-only endpoints for dictionary data.
@@ -23,6 +24,7 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/v1/dict")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class DictController {
 
     private final DictService dictService;

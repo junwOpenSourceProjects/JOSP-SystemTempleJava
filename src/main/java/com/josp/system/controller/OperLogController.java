@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * 操作日志控制器
@@ -19,6 +20,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/oper-logs")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class OperLogController {
 
     private final OperLogService operLogService;

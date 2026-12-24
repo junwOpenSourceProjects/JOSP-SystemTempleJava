@@ -6,6 +6,11 @@ spring:
     password:
     type: com.zaxxer.hikari.HikariDataSource
 
+  # Tests run on in-memory H2 with schema-h2.sql / data-h2.sql; the production
+  # migration (V1__init_schema.sql) is MySQL-specific, so Flyway stays off in tests.
+  flyway:
+    enabled: false
+
   sql:
     init:
       mode: always
@@ -36,6 +41,10 @@ mybatis-plus:
       logic-delete-field: deleted
       logic-delete-value: 1
       logic-not-delete-value: 0
+
+# 测试专用 JWT 密钥（HS256 要求 >= 256 bit）；主配置默认密钥较弱，生产环境须通过 JWT_SECRET 注入
+jwt:
+  secret: test-only-jwt-secret-key-0123456789-abcdefghijklmnopqrstuvwxyz
 
 logging:
   level:

@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * Menu Management Controller providing CRUD operations for system menus.
@@ -33,6 +34,7 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/api/v1/menus")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class MenuController {
 
     private final MenuService menuService;

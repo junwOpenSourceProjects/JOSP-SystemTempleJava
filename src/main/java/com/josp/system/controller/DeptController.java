@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 /**
  * Department Management Controller providing CRUD operations for system departments.
@@ -26,6 +27,7 @@ import java.util.Objects;
 @RestController
 @RequestMapping("/api/v1/dept")
 @RequiredArgsConstructor
+@PreAuthorize("isAuthenticated()")
 public class DeptController {
 
     private final DeptService deptService;
